@@ -10,3 +10,6 @@ df_resultats = pd.read_csv(
 df_ips_ap_2023 = pd.read_csv(
     "data/fr-en-ips-lycees-ap2023.csv", sep=";", dtype={"uai": str}
 )
+
+print(df_resultats)
+print(df_ips_ap_2023)
