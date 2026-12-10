@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import pandas as pd
 
 # EXTRACTION DES DONNÉES :
@@ -27,8 +28,6 @@ ips_hdf_2025 = ips_region_hdf[(ips_region_hdf["rentree_scolaire"] == "2024-2025"
 
 # print(resultats_region_hdf)
 # print(ips_region_hdf)
-
-# #############"""Sur la rentrée scolaire 2024-2025 en HAUTS-DE-FRANCE
 
 # print(resultats_hdf_2025.shape)
 # print(ips_hdf_2025.shape)
@@ -84,3 +83,24 @@ correlation = resultats_hdf_2025_ips["ips_voie_gt"].corr(
     resultats_hdf_2025_ips["taux_men_total"]
 )
 print(f"\nCorrélation entre l'IPS et le taux de mentions : {correlation:.2f}")
+
+# GRAPHIQUES
+# Figure 1 : Nuage de points (IPS vs taux de mentions)
+# Charte graphique de la Région HDF : Bleu (Pantone 2945 C) #0050A4 / Vert (Pantone 368 C) #8DC63F
+couleurs = {"public": "tab:blue", "privé sous contrat": "tab:green"}
+
+for secteur in ["public", "privé sous contrat"]:
+    groupe = resultats_hdf_2025_ips[resultats_hdf_2025_ips["secteur"] == secteur]
+    plt.scatter(
+        groupe["ips_voie_gt"],
+        groupe["taux_men_total"],
+        label=secteur,
+        color=couleurs[secteur],
+    )
+
+plt.title("Hauts-de-France (2025) : IPS et taux de mentions des lycées GT")
+plt.xlabel("IPS de la voie générale et technologique (rentrée 2024-2025)")
+plt.ylabel("Taux de mentions, en %")
+plt.legend()
+plt.savefig("figures/nuage-ips-mentions.png")
+plt.show()
