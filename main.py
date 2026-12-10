@@ -1,5 +1,6 @@
 import pandas as pd
 
+# EXTRACTION DES DONNÉES :
 # Données à utiliser : lire les 2 csv avec séparation des ";", code uai en texte
 df_resultats = pd.read_csv(
     "data/fr-en-indicateurs-de-resultat-des-lycees-gt_v2.csv",
@@ -11,7 +12,8 @@ df_ips_ap_2023 = pd.read_csv(
 )
 # print(df_resultats.shape)
 # print(df_ips_ap_2023.shape)
-
+print("#####################🐼############################")
+# NETTOYAGE ET JOINTURE :
 # Je copie mes df
 df_resultats = df_resultats.copy()
 df_ips_ap_2023 = df_ips_ap_2023.copy()
@@ -23,40 +25,62 @@ ips_region_hdf = df_ips_ap_2023[(df_ips_ap_2023["code_region_insee"] == 32)]
 resultats_hdf_2025 = resultats_region_hdf[(resultats_region_hdf["annee"] == 2025)]
 ips_hdf_2025 = ips_region_hdf[(ips_region_hdf["rentree_scolaire"] == "2024-2025")]
 
-print(resultats_region_hdf)
-print(ips_region_hdf)
+# print(resultats_region_hdf)
+# print(ips_region_hdf)
 
-# Sur la rentrée scolaire 2024-2025 en HAUTS-DE-FRANCE
+# #############"""Sur la rentrée scolaire 2024-2025 en HAUTS-DE-FRANCE
 
-print("#####################🐼############################")
-print(resultats_hdf_2025.shape)
-print(ips_hdf_2025.shape)
+# print(resultats_hdf_2025.shape)
+# print(ips_hdf_2025.shape)
 
-# Je conserve certaines col
+# Je conserve certaines colonnes nécessaires à l'analyse :
 resultats_hdf_2025_col = resultats_hdf_2025[
     ["uai", "secteur", "taux_men_total", "va_men_total"]
 ]
 ips_hdf_2025_col = ips_hdf_2025[["uai", "ips_voie_gt"]]
 
-print(resultats_hdf_2025_col.shape)
-print(ips_hdf_2025_col.shape)
-
+# print(resultats_hdf_2025_col.shape)
+# print(ips_hdf_2025_col.shape)
 
 # Je cherche les valeurs manquantes
 resultats_hdf_2025_manq = resultats_hdf_2025_col.isna().sum()
-# print(resultats_hdf_2025_manq)
+print(
+    f"Valeurs manquantes dans le fichier des résultats (HDF 2025) : {resultats_hdf_2025_manq}"
+)
 
 ips_hdf_2025_manq = ips_hdf_2025_col.isna().sum()
-# print(ips_hdf_2025_manq)
+print(f"Valeurs manquantes dans le fichier des IPS (HDF 2025) : {ips_hdf_2025_manq}")
 
-# Je retire les valeurs manquantes
+# Je retire les valeurs manquantes (lycées sans valeur ajoutée ou IPS)
 resultats_hdf_2025_ok = resultats_hdf_2025_col.dropna(subset=["va_men_total"])
 ips_hdf_2025_ok = ips_hdf_2025_col.dropna(subset=["ips_voie_gt"])
 
-# Je fusionne les col
+# Je fusionne les col via l'identifiant unique des lycées : col 'uai'
+print(f"\nEffectifs avant jointure (résultats) : {len(resultats_hdf_2025_ok)} lycées")
+print(f"\nEffectifs avant jointure (IPS) : {len(ips_hdf_2025_ok)} lycées")
+
 resultats_hdf_2025_ips = pd.merge(resultats_hdf_2025_ok, ips_hdf_2025_ok, on="uai")
 # print(resultats_hdf_2025_ips)
 
+print(f"Effectif après jointure (retenus): {len(resultats_hdf_2025_ips)} lycées")
+
 print(
-    f"Nombre d'établissements pris en compte pour les Hauts-de-France en 2025 : {len(resultats_hdf_2025_ips)} / {len(resultats_hdf_2025_col)}"
+    f"Nombre d'établissements pris en compte pour les Hauts-de-France en 2025 (retenus) : {len(resultats_hdf_2025_ips)} / {len(resultats_hdf_2025_col)}"
 )
+
+# CALCULS STATISTIQUES PAR SECTEUR (public / privé) moyennes
+# Regroupement (.groupby) pour avoir les lycées par secteur et agrégation (.agg) sur plusieurs col
+synthese_secteur = resultats_hdf_2025_ips.groupby("secteur").agg(
+    effectif=("uai", "count"),
+    taux_mentions_moyen=("taux_men_total", "mean"),
+    ips_moyen=("ips_voie_gt", "mean"),
+    va_moyenne=("va_men_total", "mean"),
+)
+
+print(f"Résultats par secteur (HDF 2025) : {round(synthese_secteur, 1)}")
+
+# Calcul du coefficient de corrélation linéaire entre l'IPS et le taux de mentions
+correlation = resultats_hdf_2025_ips["ips_voie_gt"].corr(
+    resultats_hdf_2025_ips["taux_men_total"]
+)
+print(f"\nCorrélation entre l'IPS et le taux de mentions : {correlation:.2f}")
