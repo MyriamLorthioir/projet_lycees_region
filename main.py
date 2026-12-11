@@ -13,8 +13,9 @@ df_ips_ap_2023 = pd.read_csv(
 )
 # print(df_resultats.shape)
 # print(df_ips_ap_2023.shape)
-print("#####################🐼############################")
-# NETTOYAGE ET JOINTURE :
+
+
+# FILTRAGE NETTOYAGE ET JOINTURE :
 # Je copie mes df
 df_resultats = df_resultats.copy()
 df_ips_ap_2023 = df_ips_ap_2023.copy()
@@ -32,7 +33,7 @@ ips_hdf_2025 = ips_region_hdf[(ips_region_hdf["rentree_scolaire"] == "2024-2025"
 # print(resultats_hdf_2025.shape)
 # print(ips_hdf_2025.shape)
 
-# Je conserve certaines colonnes nécessaires à l'analyse :
+# Je conserve les colonnes nécessaires à l'analyse :
 resultats_hdf_2025_col = resultats_hdf_2025[
     ["uai", "secteur", "taux_men_total", "va_men_total"]
 ]
@@ -46,11 +47,12 @@ resultats_hdf_2025_manq = resultats_hdf_2025_col.isna().sum()
 print(
     f"Valeurs manquantes dans le fichier des résultats (HDF 2025) : {resultats_hdf_2025_manq}"
 )
-
 ips_hdf_2025_manq = ips_hdf_2025_col.isna().sum()
-print(f"Valeurs manquantes dans le fichier des IPS (HDF 2025) : {ips_hdf_2025_manq}")
+print(
+    f"Valeurs manquantes dans le fichier des IPS (HDF 2024-2025) : {ips_hdf_2025_manq}"
+)
 
-# Je retire les valeurs manquantes (lycées sans valeur ajoutée ou IPS)
+# Je retire les valeurs manquantes (lycées sans valeur ajoutée ou sans IPS)
 resultats_hdf_2025_ok = resultats_hdf_2025_col.dropna(subset=["va_men_total"])
 ips_hdf_2025_ok = ips_hdf_2025_col.dropna(subset=["ips_voie_gt"])
 
@@ -103,4 +105,30 @@ plt.xlabel("IPS de la voie générale et technologique (rentrée 2024-2025)")
 plt.ylabel("Taux de mentions, en %")
 plt.legend()
 plt.savefig("figures/nuage-ips-mentions.png")
+plt.show()
+
+# Figure 2 : Taux de mentions moyen par tranche d'IPS et par secteur
+bornes = [0, 110, 125, 140, 200]
+noms = ["moins de 110", "110 à 125", "125 à 140", "plus de 140"]
+resultats_hdf_2025_ips["tranche"] = pd.cut(
+    resultats_hdf_2025_ips["ips_voie_gt"], bins=bornes, labels=noms
+)
+
+moyennes = resultats_hdf_2025_ips.groupby(["tranche", "secteur"], observed=False)[
+    "taux_men_total"
+].mean()
+tableau = moyennes.unstack()
+print(tableau.round(1))
+print(
+    resultats_hdf_2025_ips.groupby(["tranche", "secteur"], observed=False)
+    .size()
+    .unstack()
+)
+
+tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
+plt.xlabel("Tranche d'IPS")
+plt.ylabel("Taux de mentions moyen, en %")
+plt.title("Taux de mentions moyen par tranche d'IPS")
+plt.xticks(rotation=0)
+plt.savefig("figures/tranches-ips.png")
 plt.show()
