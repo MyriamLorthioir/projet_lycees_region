@@ -1,12 +1,18 @@
-# Projet Lycées région	
-Analyse des lycées publics et privés des Hauts-de-Fance.
+# Projet Lycées région
+
+Analyse des lycées publics et privés des **Hauts-de-France**.
+
+![figure](figures/carte-hauts-de-france.png)
+Source image IGN : https://www.actualitix.com/wp-content/uploads/2017/04/carte-hauts-de-france.jpg
 
 
-## Étape 1 - Besoin
 
-Région concernée : Hauts-de-France (hdf), départements Nord (59), Pas-de-Calais (62), Picardie (02, 60, 80).
+## Besoin et problématique
 
-Réponse à la problématique :
+**Région concernée :** 
+    Hauts-de-France (code INSEE `32`), départements de l'Aisne (02), du Nord (59), de l'Oise (60), du Pas-de-Calais (62) et de la Somme (80).
+
+**Question métier :** 
 Dans la région Hauts-de-France, les lycées privés font-ils mieux que les lycées publics ?
 
 De quels lycées parle-t-on ? Lycées d'enseignement général et technologique de la région, session 2025.
@@ -17,7 +23,7 @@ Le niveau social des élèves est-il comparable ? Prise en compte de l'Indice de
 
 
 
-## Étape 2 - Données
+## Données
 
 Utilisation de la librairie pandas, lecture des 2 fichiers csv résultats et IPS des lycées privés et publics au national téléchargés le 09/12/2026.
 
@@ -26,7 +32,6 @@ Fichiers sources placés dans `data/` :
     Indices de position sociale (IPS) des lycées : fr-en-ips-lycees-ap2023.csv
 
 Filtres sur les données, recherche du nombre de lycées (privés sous contrat vs publics) de la région Hauts-de-France sur la session 2025 (rentrée 2024-2025) avec retrait de 14 établissements comportant des valeurs manquantes (3 du public et 11 du privé) 
-
 
 
 > Source : DEPP, data.education.gouv.fr
@@ -41,17 +46,24 @@ Filtres sur les données, recherche du nombre de lycées (privés sous contrat v
     uv run python main.py
 
 ## Graphiques - visualisation
-Charte graphique de la Région Hauts-de-France : Bleu (Pantone 2945 C) #0050A4 / Vert (Pantone 368 C) #8DC63F
+Utilisation de la charte graphique de la Région Hauts-de-France : Bleu (Pantone 2945 C) #0050A4 / Vert (Pantone 368 C) #8DC63F
 
-Les deux figures, avec un titre, des axes nommés et la source
+![figure](figures/nuage-ips-mentions.png)
+![figure](figures/tranches-ips.png)
 
 ## Résultats - restitution
-Une seule phrase, avec la population, l'année et l'unité - Le taux de mentions et l'IPS dans la même phrase
-L'écart à IPS comparable et la valeur ajoutée moyenne, pas "font mieux"
-Les petits effectifs signalés
+**Filtrage :**
+    Région Hauts-de-France (`code_region == 32` / `code_region_insee == 32`), session `2025` et rentrée `2024-2025`.
 
-Le nombre de lycées avant et après la jointure, et les valeurs manquantes comptées
-Par secteur : effectif, taux de mentions moyen, IPS moyen, valeur ajoutée moyenne
-La corrélation entre l'IPS et le taux de mentions
+**Valeurs manquantes :** 
+    Retrait de 14 établissements comportant des données manquantes sur les indicateurs étudiés (3 dans le public et 11 dans le privé).
 
-L'historique : un commit par étape, avec un message qui dit ce qui a changé
+**Suivi des effectifs (jointure sur le code UAI) :**
+    Lycées avant jointure (résultats valides) : **185**
+    Lycées avant jointure (IPS GT valides) : **216**
+    Lycées retenus après jointure : **185**
+
+**Corrélation linéaire entre l'IPS et le taux de mentions :**
+    r = 0.84 (forte corrélation positive).
+
+**Dans les 185 lycées d'enseignement général et technologique des Hauts-de-France à la session 2025, les lycées privés sous contrat affichent un taux de mentions moyen supérieur de 17 points à celui des lycées publics (72,8 % contre 55,8 %) mais accueillent des élèves socialement plus favorisés (IPS moyen de 126,3 contre 104,0).**
