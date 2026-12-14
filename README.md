@@ -12,7 +12,7 @@ Source image IGN : https://www.actualitix.com/wp-content/uploads/2017/04/carte-h
 **Région concernée :** 
     Hauts-de-France (code INSEE `32`), départements de l'Aisne (02), du Nord (59), de l'Oise (60), du Pas-de-Calais (62) et de la Somme (80).
 
-**Question métier :** 
+🎯 **Question métier :** 
 Dans la région Hauts-de-France, les lycées privés font-ils mieux que les lycées publics ?
 
 De quels lycées parle-t-on ? Lycées d'enseignement général et technologique de la région, session 2025.
@@ -82,4 +82,4 @@ Utilisation de la charte graphique de la Région Hauts-de-France : Bleu (Pantone
     r = 0.84 (forte corrélation positive).
 
 
-**Dans les 185 lycées d'enseignement général et technologique des Hauts-de-France à la session 2025, les lycées privés sous contrat affichent un taux de mentions moyen supérieur de 17 points à celui des lycées publics (72,8 % contre 55,8 %) mais accueillent des élèves socialement plus favorisés (IPS moyen de 126,3 contre 104,0).**
+📢 **Dans les 185 lycées d'enseignement général et technologique des Hauts-de-France à la session 2025, les lycées privés sous contrat affichent un taux de mentions moyen supérieur de 17 points à celui des lycées publics (72,8 % contre 55,8 %) mais accueillent des élèves socialement plus favorisés (IPS moyen de 126,3 contre 104,0).**

@@ -126,6 +126,57 @@ print(
 )
 
 tableau.plot(kind="bar", color=[couleurs[s] for s in tableau.columns])
+
+############################################################
+# Ajouter les effectifs dans le graphique (public)
+############################################################
+
+FONTSIZE_EFFECTIFS = 8
+ECART_RECTANGLE_EFFECTIF = 2
+COLOR_EFFECTIFS = "black"
+DECALAGE_EFFECTIFS_PRIVES = 0.25
+
+
+ips_moyens_publics = tableau["public"].tolist()
+effectifs_public = (
+    resultats_hdf_2025_ips.groupby(["tranche", "secteur"], observed=False)
+    .size()
+    .unstack()["public"]
+    .tolist()
+)
+
+compteur = 0
+for ips_moyen, effectif in zip(ips_moyens_publics, effectifs_public):
+    plt.annotate(
+        f"n={effectif}",
+        (compteur, ips_moyen + ECART_RECTANGLE_EFFECTIF),
+        fontsize=FONTSIZE_EFFECTIFS,
+        color=COLOR_EFFECTIFS,
+    )
+    compteur += 1
+
+############################################################
+# Ajouter les effectifs dans le graphique (prive)
+############################################################
+ips_moyens_prives = tableau["privé sous contrat"].tolist()
+effectifs_prives = (
+    resultats_hdf_2025_ips.groupby(["tranche", "secteur"], observed=False)
+    .size()
+    .unstack()["privé sous contrat"]
+    .tolist()
+)
+
+compteur = 0
+for ips_moyen, effectif in zip(ips_moyens_prives, effectifs_prives):
+    plt.annotate(
+        f"n={effectif}",
+        (compteur - DECALAGE_EFFECTIFS_PRIVES, ips_moyen + ECART_RECTANGLE_EFFECTIF),
+        fontsize=FONTSIZE_EFFECTIFS,
+        color=COLOR_EFFECTIFS,
+    )
+    compteur += 1
+
+
 plt.xlabel("Tranche d'IPS")
 plt.ylabel("Taux de mentions moyen, en %")
 plt.title("Taux de mentions moyen par tranche d'IPS")
