@@ -46,6 +46,15 @@ Filtres sur les données, recherche du nombre de lycées (privés sous contrat v
     uv run python main.py
 
 ## Graphiques - visualisation
+
+**Tableau combiné (Valeurs et effectifs entre parenthèses) :**
+| Tranche | Privé sous contrat *(effectif)* | Public *(effectif)* |
+| :--- | :---: | :---: |
+| **Moins de 110** | 52,7 *(9)* | 52,5 *(94)* |
+| **110 à 125** | 67,5 *(13)* | 64,8 *(26)* |
+| **125 à 140** | 75,8 *(30)* | 75,2 *(4)* |
+| **Plus de 140** | 90,4 *(9)* | — *(0)* |
+
 Utilisation de la charte graphique de la Région Hauts-de-France : Bleu (Pantone 2945 C) #0050A4 / Vert (Pantone 368 C) #8DC63F
 
 ![figure](figures/nuage-ips-mentions.png)
@@ -63,7 +72,14 @@ Utilisation de la charte graphique de la Région Hauts-de-France : Bleu (Pantone
     Lycées avant jointure (IPS GT valides) : **216**
     Lycées retenus après jointure : **185**
 
+| Secteur | Effectif | Taux mentions moyen | IPS moyen | VA moyenne |
+| :--- | :---: | :---: | :---: | :---: |
+| **Privé sous contrat** | 61 | 72,8 % | 126,3 | 2,0 |
+| **Public** | 124 | 55,8 % | 104,0 | 1,2 |
+
+
 **Corrélation linéaire entre l'IPS et le taux de mentions :**
     r = 0.84 (forte corrélation positive).
+
 
 **Dans les 185 lycées d'enseignement général et technologique des Hauts-de-France à la session 2025, les lycées privés sous contrat affichent un taux de mentions moyen supérieur de 17 points à celui des lycées publics (72,8 % contre 55,8 %) mais accueillent des élèves socialement plus favorisés (IPS moyen de 126,3 contre 104,0).**
